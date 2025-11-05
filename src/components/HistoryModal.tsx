@@ -1,0 +1,192 @@
+import { useState, useEffect } from 'react';
+import { X, Trash2, Loader } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+
+interface HistoryItem {
+  id: string;
+  original_image_url: string;
+  generated_image_1_url: string | null;
+  preset: string;
+  wardrobe: string | null;
+  dress_color: string | null;
+  pose: string | null;
+  framing: string | null;
+  created_at: string;
+  status: string;
+}
+
+interface HistoryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchHistory();
+    }
+  }, [isOpen]);
+
+  const fetchHistory = async () => {
+    setLoading(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        setHistory([]);
+        setLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('headshot_generations')
+        .select('*')
+        .eq('status', 'completed')
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      if (error) throw error;
+      setHistory(data || []);
+    } catch (error) {
+      console.error('Error fetching history:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this generation?')) return;
+
+    setDeletingId(id);
+    try {
+      const { error } = await supabase
+        .from('headshot_generations')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+      setHistory(prev => prev.filter(item => item.id !== id));
+    } catch (error) {
+      console.error('Error deleting item:', error);
+      alert('Failed to delete item');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-xl font-bold text-gray-800">Generation History</h2>
+          <button
+            onClick={onClose}
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          >
+            <X className="w-5 h-5 text-gray-500" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6">
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader className="w-8 h-8 text-blue-500 animate-spin" />
+            </div>
+          ) : history.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-gray-500">No generation history yet</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6">
+              {history.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-gray-50 rounded-lg p-4 flex gap-4 items-start hover:bg-gray-100 transition-colors"
+                >
+                  <div className="flex-shrink-0">
+                    <div className="text-xs font-semibold text-gray-500 mb-2">Before</div>
+                    <img
+                      src={item.original_image_url}
+                      alt="Original"
+                      className="w-24 h-32 object-cover rounded-lg border-2 border-gray-300"
+                    />
+                  </div>
+
+                  <div className="flex-shrink-0">
+                    <div className="text-xs font-semibold text-gray-500 mb-2">After</div>
+                    {item.generated_image_1_url ? (
+                      <img
+                        src={item.generated_image_1_url}
+                        alt="Generated"
+                        className="w-24 h-32 object-cover rounded-lg border-2 border-blue-500"
+                      />
+                    ) : (
+                      <div className="w-24 h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <span className="text-xs text-gray-400">No image</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="space-y-1">
+                      <p className="text-sm font-medium text-gray-800">
+                        {item.preset.charAt(0).toUpperCase() + item.preset.slice(1)} Preset
+                      </p>
+                      {item.wardrobe && (
+                        <p className="text-xs text-gray-600">
+                          Wardrobe: {item.wardrobe.charAt(0).toUpperCase() + item.wardrobe.slice(1)}
+                        </p>
+                      )}
+                      {item.dress_color && (
+                        <p className="text-xs text-gray-600">
+                          Color: {item.dress_color.charAt(0).toUpperCase() + item.dress_color.slice(1)}
+                        </p>
+                      )}
+                      {item.pose && (
+                        <p className="text-xs text-gray-600">
+                          Pose: {item.pose.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                        </p>
+                      )}
+                      {item.framing && (
+                        <p className="text-xs text-gray-600">
+                          Framing: {item.framing.charAt(0).toUpperCase() + item.framing.slice(1)}
+                        </p>
+                      )}
+                      <p className="text-xs text-gray-400 mt-2">
+                        {new Date(item.created_at).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleDelete(item.id)}
+                    disabled={deletingId === item.id}
+                    className="p-2 hover:bg-red-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {deletingId === item.id ? (
+                      <Loader className="w-4 h-4 text-red-500 animate-spin" />
+                    ) : (
+                      <Trash2 className="w-4 h-4 text-red-500" />
+                    )}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
