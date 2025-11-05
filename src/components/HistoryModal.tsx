@@ -24,14 +24,20 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+  const ITEMS_PER_PAGE = 3;
 
   useEffect(() => {
     if (isOpen) {
-      fetchHistory();
+      setHistory([]);
+      setPage(0);
+      setHasMore(true);
+      fetchHistory(0);
     }
   }, [isOpen]);
 
-  const fetchHistory = async () => {
+  const fetchHistory = async (pageNum: number) => {
     setLoading(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -42,20 +48,35 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
         return;
       }
 
+      const from = pageNum * ITEMS_PER_PAGE;
+      const to = from + ITEMS_PER_PAGE - 1;
+
       const { data, error } = await supabase
         .from('headshot_generations')
         .select('id, original_image_url, generated_image_1_url, preset, wardrobe, dress_color, pose, framing, created_at, status')
         .eq('status', 'completed')
         .order('created_at', { ascending: false })
-        .limit(10);
+        .range(from, to);
 
       if (error) throw error;
-      setHistory(data || []);
+
+      if (data && data.length > 0) {
+        setHistory(prev => pageNum === 0 ? data : [...prev, ...data]);
+        setHasMore(data.length === ITEMS_PER_PAGE);
+      } else {
+        setHasMore(false);
+      }
     } catch (error) {
       console.error('Error fetching history:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const loadMore = () => {
+    const nextPage = page + 1;
+    setPage(nextPage);
+    fetchHistory(nextPage);
   };
 
   const handleDelete = async (id: string) => {
@@ -115,6 +136,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                       src={item.original_image_url}
                       alt="Original"
                       className="w-24 h-32 object-cover rounded-lg border-2 border-gray-300"
+                      loading="lazy"
                     />
                   </div>
 
@@ -125,6 +147,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                         src={item.generated_image_1_url}
                         alt="Generated"
                         className="w-24 h-32 object-cover rounded-lg border-2 border-blue-500"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="w-24 h-32 bg-gray-200 rounded-lg flex items-center justify-center">
@@ -183,6 +206,21 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                   </button>
                 </div>
               ))}
+
+              {hasMore && !loading && (
+                <button
+                  onClick={loadMore}
+                  className="w-full py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors font-medium"
+                >
+                  Load More
+                </button>
+              )}
+
+              {loading && page > 0 && (
+                <div className="flex items-center justify-center py-4">
+                  <Loader className="w-6 h-6 text-blue-500 animate-spin" />
+                </div>
+              )}
             </div>
           )}
         </div>
