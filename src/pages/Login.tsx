@@ -67,22 +67,7 @@ export function Login() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex">
-      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-12 relative">
-        <div className="absolute top-12 left-12 max-w-md z-10">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-emerald-500 rounded-lg flex items-center justify-center">
-              <Camera className="w-7 h-7 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900">PhotoBooth</h1>
-          </div>
-          <p className="text-gray-700 text-lg leading-relaxed mb-4">
-            Transform your photos into professional AI-generated headshots in minutes.
-          </p>
-          <p className="text-gray-600 leading-relaxed">
-            Perfect for LinkedIn profiles, resumes, and professional portfolios.
-            Our advanced AI creates studio-quality headshots tailored to your needs.
-          </p>
-        </div>
+      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-12">
         <div className="grid grid-cols-3 gap-4 max-w-2xl">
           <div className="col-span-1 space-y-4">
             <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
