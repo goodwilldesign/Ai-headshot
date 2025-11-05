@@ -44,10 +44,10 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
 
       const { data, error } = await supabase
         .from('headshot_generations')
-        .select('*')
+        .select('id, original_image_url, generated_image_1_url, preset, wardrobe, dress_color, pose, framing, created_at, status')
         .eq('status', 'completed')
         .order('created_at', { ascending: false })
-        .limit(20);
+        .limit(10);
 
       if (error) throw error;
       setHistory(data || []);
