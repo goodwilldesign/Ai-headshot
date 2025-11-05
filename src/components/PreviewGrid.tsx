@@ -69,11 +69,15 @@ export function PreviewGrid({ images, isLoading, onDownload, onReset }: PreviewG
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-1 relative bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      <div className="px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-b border-gray-200">
+        <h3 className="text-sm font-semibold text-gray-800">Generated Headshot</h3>
+        <p className="text-xs text-gray-500 mt-1">Your professional AI headshot</p>
+      </div>
+      <div className="flex-1 relative bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex items-center justify-center p-4">
         <img
           src={selectedImage.url}
           alt="Generated headshot"
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain rounded-lg shadow-md"
         />
         <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
           <button

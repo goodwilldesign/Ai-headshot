@@ -259,12 +259,18 @@ function App() {
                   </div>
                 </div>
               ) : (
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full flex items-center justify-center p-3 sm:p-4">
-                  <img
-                    src={croppedPreviewUrl}
-                    alt="Cropped photo"
-                    className="max-w-full max-h-full rounded-lg shadow-md object-contain"
-                  />
+                <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                  <div className="px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-b border-gray-200">
+                    <h3 className="text-sm font-semibold text-gray-800">Your Photo</h3>
+                    <p className="text-xs text-gray-500 mt-1">Ready to generate headshots</p>
+                  </div>
+                  <div className="flex-1 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+                    <img
+                      src={croppedPreviewUrl}
+                      alt="Cropped photo"
+                      className="w-full h-full object-contain rounded-lg shadow-md"
+                    />
+                  </div>
                 </div>
               )}
             </div>
