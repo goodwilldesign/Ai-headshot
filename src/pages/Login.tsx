@@ -22,11 +22,14 @@ export function Login() {
 
     try {
       if (isForgotPassword) {
+        console.log('Requesting password reset for:', email);
         const { error } = await resetPassword(email);
         if (error) {
-          setError(error.message);
+          console.error('Reset password error:', error);
+          setError(`Failed to send reset email: ${error.message}`);
         } else {
-          setSuccess('Password reset link sent to your email!');
+          console.log('Reset email sent successfully');
+          setSuccess('If an account exists with this email, you will receive a password reset link. Please check your email (including spam folder).');
           setEmail('');
         }
       } else {

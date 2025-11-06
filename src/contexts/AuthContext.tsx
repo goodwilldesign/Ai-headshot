@@ -76,10 +76,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetPassword = async (email: string) => {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/`,
-    });
-    return { error };
+    try {
+      const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+
+      console.log('Password reset request:', { data, error });
+
+      if (error) {
+        console.error('Password reset error:', error);
+      } else {
+        console.log('Password reset email sent successfully');
+      }
+
+      return { error };
+    } catch (err) {
+      console.error('Password reset exception:', err);
+      return { error: err as AuthError };
+    }
   };
 
   const signOut = async () => {
