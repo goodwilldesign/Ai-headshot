@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Trash2, Loader } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { getReadableErrorMessage, retryQuery } from '../lib/database-utils';
 
 interface HistoryItem {
   id: string;
@@ -26,7 +27,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
-  const ITEMS_PER_PAGE = 3;
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     if (isOpen) {
@@ -51,23 +52,33 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
       const from = pageNum * ITEMS_PER_PAGE;
       const to = from + ITEMS_PER_PAGE - 1;
 
-      const { data, error } = await supabase
-        .from('headshot_generations')
-        .select('id, original_image_url, generated_image_1_url, preset, wardrobe, dress_color, pose, framing, created_at, status')
-        .eq('status', 'completed')
-        .order('created_at', { ascending: false })
-        .range(from, to);
+      const result = await retryQuery(async () => {
+        const { data, error } = await supabase
+          .from('headshot_generations')
+          .select('id, original_image_url, generated_image_1_url, preset, wardrobe, dress_color, pose, framing, created_at, status')
+          .eq('status', 'completed')
+          .order('created_at', { ascending: false })
+          .range(from, to)
+          .limit(ITEMS_PER_PAGE);
 
-      if (error) throw error;
+        if (error) {
+          console.error('Database query error:', error);
+          throw error;
+        }
 
-      if (data && data.length > 0) {
-        setHistory(prev => pageNum === 0 ? data : [...prev, ...data]);
-        setHasMore(data.length === ITEMS_PER_PAGE);
+        return data;
+      }, { retryCount: 2, retryDelay: 500 });
+
+      if (result && result.length > 0) {
+        setHistory(prev => pageNum === 0 ? result : [...prev, ...result]);
+        setHasMore(result.length === ITEMS_PER_PAGE);
       } else {
         setHasMore(false);
       }
     } catch (error) {
       console.error('Error fetching history:', error);
+      const errorMessage = getReadableErrorMessage(error as Error);
+      alert(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -137,6 +148,10 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                       alt="Original"
                       className="w-24 h-32 object-cover rounded-lg border-2 border-gray-300"
                       loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%23ddd" width="100" height="100"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EError%3C/text%3E%3C/svg%3E';
+                      }}
                     />
                   </div>
 
@@ -148,6 +163,10 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                         alt="Generated"
                         className="w-24 h-32 object-cover rounded-lg border-2 border-blue-500"
                         loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%23ddd" width="100" height="100"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EError%3C/text%3E%3C/svg%3E';
+                        }}
                       />
                     ) : (
                       <div className="w-24 h-32 bg-gray-200 rounded-lg flex items-center justify-center">

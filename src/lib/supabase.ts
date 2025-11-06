@@ -11,22 +11,31 @@ if (!supabaseUrl || !supabaseKey) {
 export const supabase = createClient(supabaseUrl || '', supabaseKey || '');
 
 export async function uploadImageToStorage(file: File, path: string): Promise<string> {
-  const { data, error } = await supabase.storage
-    .from('headshots')
-    .upload(path, file, {
-      cacheControl: '3600',
-      upsert: false
-    });
+  try {
+    const { data, error } = await supabase.storage
+      .from('headshots')
+      .upload(path, file, {
+        cacheControl: '3600',
+        upsert: false
+      });
 
-  if (error) {
-    throw new Error(`Failed to upload image: ${error.message}`);
+    if (error) {
+      console.error('Storage upload error:', error);
+      if (error.message.includes('Memory limit') || error.message.includes('EOF')) {
+        throw new Error('Image file is too large. Please use a smaller image.');
+      }
+      throw new Error(`Failed to upload image: ${error.message}`);
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('headshots')
+      .getPublicUrl(data.path);
+
+    return publicUrl;
+  } catch (err) {
+    console.error('Upload error:', err);
+    throw err instanceof Error ? err : new Error('Failed to upload image');
   }
-
-  const { data: { publicUrl } } = supabase.storage
-    .from('headshots')
-    .getPublicUrl(data.path);
-
-  return publicUrl;
 }
 
 export async function createHeadshotGeneration(config: {
@@ -37,34 +46,47 @@ export async function createHeadshotGeneration(config: {
   pose?: string;
   framing?: string;
 }): Promise<{ id: string }> {
-  const { data: { user } } = await supabase.auth.getUser();
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) {
-    throw new Error('User must be authenticated to create generations');
-  }
+    if (!user) {
+      throw new Error('User must be authenticated to create generations');
+    }
 
-  const { data, error } = await supabase
-    .from('headshot_generations')
-    .insert([
-      {
-        user_id: user.id,
-        original_image_url: config.originalImageUrl,
-        preset: config.preset,
-        wardrobe: config.wardrobe,
-        dress_color: config.dressColor,
-        pose: config.pose,
-        framing: config.framing,
-        status: 'processing',
+    const { data, error } = await supabase
+      .from('headshot_generations')
+      .insert([
+        {
+          user_id: user.id,
+          original_image_url: config.originalImageUrl,
+          preset: config.preset,
+          wardrobe: config.wardrobe,
+          dress_color: config.dressColor,
+          pose: config.pose,
+          framing: config.framing,
+          status: 'processing',
+        }
+      ])
+      .select('id')
+      .maybeSingle();
+
+    if (error) {
+      console.error('Database insert error:', error);
+      if (error.message.includes('Memory limit') || error.message.includes('EOF')) {
+        throw new Error('Database temporarily unavailable. Please try again.');
       }
-    ])
-    .select('id')
-    .single();
+      throw new Error(`Failed to create generation: ${error.message}`);
+    }
 
-  if (error) {
-    throw new Error(`Failed to create generation: ${error.message}`);
+    if (!data) {
+      throw new Error('Failed to create generation: No data returned');
+    }
+
+    return { id: data.id };
+  } catch (err) {
+    console.error('Create generation error:', err);
+    throw err instanceof Error ? err : new Error('Failed to create generation');
   }
-
-  return { id: data.id };
 }
 
 export async function updateHeadshotGeneration(
@@ -75,24 +97,33 @@ export async function updateHeadshotGeneration(
     generatedImage3Url?: string | null;
     status?: string;
     completedAt?: string;
-    error?: string;
+    errorMessage?: string;
   }
 ): Promise<void> {
-  const updateData: Record<string, unknown> = {};
+  try {
+    const updateData: Record<string, unknown> = {};
 
-  if (updates.generatedImage1Url !== undefined) updateData.generated_image_1_url = updates.generatedImage1Url;
-  if (updates.generatedImage2Url !== undefined) updateData.generated_image_2_url = updates.generatedImage2Url;
-  if (updates.generatedImage3Url !== undefined) updateData.generated_image_3_url = updates.generatedImage3Url;
-  if (updates.status) updateData.status = updates.status;
-  if (updates.completedAt) updateData.completed_at = updates.completedAt;
-  if (updates.error) updateData.error = updates.error;
+    if (updates.generatedImage1Url !== undefined) updateData.generated_image_1_url = updates.generatedImage1Url;
+    if (updates.generatedImage2Url !== undefined) updateData.generated_image_2_url = updates.generatedImage2Url;
+    if (updates.generatedImage3Url !== undefined) updateData.generated_image_3_url = updates.generatedImage3Url;
+    if (updates.status) updateData.status = updates.status;
+    if (updates.completedAt) updateData.completed_at = updates.completedAt;
+    if (updates.errorMessage) updateData.error_message = updates.errorMessage;
 
-  const { error } = await supabase
-    .from('headshot_generations')
-    .update(updateData)
-    .eq('id', id);
+    const { error } = await supabase
+      .from('headshot_generations')
+      .update(updateData)
+      .eq('id', id);
 
-  if (error) {
-    throw new Error(`Failed to update generation: ${error.message}`);
+    if (error) {
+      console.error('Database update error:', error);
+      if (error.message.includes('Memory limit') || error.message.includes('EOF')) {
+        throw new Error('Database temporarily unavailable. Please try again.');
+      }
+      throw new Error(`Failed to update generation: ${error.message}`);
+    }
+  } catch (err) {
+    console.error('Update generation error:', err);
+    throw err instanceof Error ? err : new Error('Failed to update generation');
   }
 }
