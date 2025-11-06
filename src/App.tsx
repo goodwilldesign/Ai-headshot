@@ -6,7 +6,7 @@ import { ConfigurationForm } from './components/ConfigurationForm';
 import { PreviewGrid } from './components/PreviewGrid';
 import { HistoryModal } from './components/HistoryModal';
 import { UserMenu } from './components/UserMenu';
-import { uploadImageToStorage, createHeadshotGeneration, updateHeadshotGeneration } from './lib/supabase';
+import { uploadImageToStorage, uploadBase64ImageToStorage, createHeadshotGeneration, updateHeadshotGeneration } from './lib/supabase';
 import { generateHeadshots, createMockImages } from './lib/gemini';
 import { downloadImage, downloadAllImages, getDownloadFilename } from './lib/download';
 import type { Preset, GeneratedImage, GenerationStatus } from './types';
@@ -101,7 +101,21 @@ function App() {
           framing: selectedFraming,
         });
 
-        const images: GeneratedImage[] = imageUrls.map((url, index) => ({
+        const uploadedUrls: string[] = [];
+        for (let i = 0; i < imageUrls.length; i++) {
+          const imageUrl = imageUrls[i];
+          if (imageUrl.startsWith('data:')) {
+            const timestamp = Date.now();
+            const randomId = Math.random().toString(36).substring(2, 9);
+            const filename = `generated/${timestamp}-${randomId}-${i}.jpg`;
+            const storageUrl = await uploadBase64ImageToStorage(imageUrl, filename);
+            uploadedUrls.push(storageUrl);
+          } else {
+            uploadedUrls.push(imageUrl);
+          }
+        }
+
+        const images: GeneratedImage[] = uploadedUrls.map((url, index) => ({
           id: `${generation.id}-${index}`,
           url,
         }));
@@ -109,7 +123,7 @@ function App() {
         setGeneratedImages(images);
 
         await updateHeadshotGeneration(generation.id, {
-          generatedImage1Url: imageUrls[0],
+          generatedImage1Url: uploadedUrls[0],
           generatedImage2Url: null,
           generatedImage3Url: null,
           status: 'completed',

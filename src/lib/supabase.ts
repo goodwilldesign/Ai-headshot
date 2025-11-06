@@ -10,6 +10,47 @@ if (!supabaseUrl || !supabaseKey) {
 
 export const supabase = createClient(supabaseUrl || '', supabaseKey || '');
 
+export async function uploadBase64ImageToStorage(base64Data: string, path: string): Promise<string> {
+  try {
+    const base64String = base64Data.includes('base64,')
+      ? base64Data.split('base64,')[1]
+      : base64Data;
+
+    const byteCharacters = atob(base64String);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: 'image/jpeg' });
+
+    const { data, error } = await supabase.storage
+      .from('headshots')
+      .upload(path, blob, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: 'image/jpeg'
+      });
+
+    if (error) {
+      console.error('Storage upload error:', error);
+      if (error.message.includes('Memory limit') || error.message.includes('EOF')) {
+        throw new Error('Image file is too large. Please use a smaller image.');
+      }
+      throw new Error(`Failed to upload image: ${error.message}`);
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('headshots')
+      .getPublicUrl(data.path);
+
+    return publicUrl;
+  } catch (err) {
+    console.error('Upload base64 error:', err);
+    throw err instanceof Error ? err : new Error('Failed to upload image');
+  }
+}
+
 export async function uploadImageToStorage(file: File, path: string): Promise<string> {
   try {
     const { data, error } = await supabase.storage
