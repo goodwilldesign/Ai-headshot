@@ -8,11 +8,11 @@ interface InlineCropperProps {
 }
 
 export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperProps) {
-  const [zoom, setZoom] = useState(1.2);
+  const [zoom, setZoom] = useState(0.1);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isProcessing, setIsProcessing] = useState(false);
-  const [initialZoom, setInitialZoom] = useState(1.2);
+  const [initialZoom, setInitialZoom] = useState(0.1);
   const [pinchStart, setPinchStart] = useState<{ distance: number; zoom: number } | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -76,7 +76,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
       e.preventDefault();
       const distance = getTouchDistance(e.touches);
       const scale = distance / pinchStart.distance;
-      const newZoom = Math.max(0.5, Math.min(3, pinchStart.zoom * scale));
+      const newZoom = Math.max(0.1, Math.min(10, pinchStart.zoom * scale));
       setZoom(newZoom);
     }
   };
@@ -84,7 +84,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
     const delta = e.deltaY > 0 ? -0.1 : 0.1;
-    setZoom(prev => Math.max(0.5, Math.min(3, prev + delta)));
+    setZoom(prev => Math.max(0.1, Math.min(10, prev + delta)));
   };
 
   const handleReset = () => {
@@ -111,7 +111,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
     // Use the larger zoom value to ensure the entire image fits
     const newZoom = Math.max(zoomToFitWidth, zoomToFitHeight) * (container.width / cropWidth);
 
-    const calculatedZoom = Math.max(0.5, Math.min(3, newZoom));
+    const calculatedZoom = Math.max(0.1, Math.min(10, newZoom));
     setZoom(calculatedZoom);
     setInitialZoom(calculatedZoom);
     setPosition({ x: 0, y: 0 });
