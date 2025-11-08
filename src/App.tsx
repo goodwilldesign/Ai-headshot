@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, Camera, RefreshCw, History } from 'lucide-react';
 import { PhotoUpload } from './components/PhotoUpload';
 import { InlineCropper } from './components/InlineCropper';
-import { ConfigurationForm } from './components/ConfigurationForm';
+import { SimplifiedConfigurationForm } from './components/SimplifiedConfigurationForm';
 import { PreviewGrid } from './components/PreviewGrid';
 import { HistoryModal } from './components/HistoryModal';
 import { UserMenu } from './components/UserMenu';
@@ -299,7 +299,7 @@ function App() {
                   />
                 </div>
               ) : (
-                <ConfigurationForm
+                <SimplifiedConfigurationForm
                   selectedPreset={selectedPreset}
                   selectedWardrobe={selectedWardrobe}
                   selectedColor={selectedColor}
