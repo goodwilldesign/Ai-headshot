@@ -107,7 +107,7 @@ export async function generateHeadshots(
     console.log('Generating headshot with prompt:', prompt);
 
     const response = await genAI.models.generateImages({
-      model: 'imagen-3.0-generate-001',
+      model: 'imagen-3.0-generate-002',
       prompt: prompt,
       config: {
         numberOfImages: 1,
