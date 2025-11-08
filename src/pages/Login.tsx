@@ -71,7 +71,7 @@ export function Login() {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
       <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-8 xl:p-12 overflow-hidden">
-        <div className="grid grid-cols-3 gap-3 xl:gap-4 w-full max-w-3xl h-[800px]">
+        <div className="grid grid-cols-3 gap-3 xl:gap-0 w-full max-w-3xl h-[750px]">
           <div className="overflow-hidden h-full">
             <div className="animate-scroll-slow space-y-3 xl:space-y-4">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
