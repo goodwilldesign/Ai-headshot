@@ -266,8 +266,6 @@ function App() {
                   <div className="flex-1 p-3 sm:p-4">
                     <PhotoUpload
                       onPhotoSelect={handlePhotoSelect}
-                      onRemove={handleRemovePhoto}
-                      previewUrl={null}
                       disabled={isProcessing}
                     />
                   </div>
