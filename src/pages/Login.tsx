@@ -91,7 +91,7 @@ export function Login() {
           </div>
 
           <div className="col-span-1 space-y-4">
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+            <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
               <img
                 src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
                 alt="Professional headshot"
@@ -105,7 +105,7 @@ export function Login() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+            <div className="aspect-[3/4]  bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
               <img
                 src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
                 alt="Professional headshot"
