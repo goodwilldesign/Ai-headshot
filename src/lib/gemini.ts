@@ -87,6 +87,8 @@ CRITICAL REQUIREMENTS:
 - Consistent color temperature throughout the image
 - Realistic shadows and natural ambient lighting
 - Sharp focus on face and eyes
+- MUST preserve the person's exact facial expression - do NOT change smile, mouth position, or any facial expression
+- Keep the same face angle and head position
 - Professional posture and natural expression
 - Suitable for LinkedIn profiles, corporate websites, or business cards
 
@@ -115,7 +117,7 @@ export async function generateHeadshots(
       model: 'gemini-2.5-flash-image',
       contents: [
         {
-          text: `Using the person's face from the provided photo, ${prompt}\n\nIMPORTANT: Preserve the person's facial features, skin tone, eye color, and overall likeness. Only change the background, lighting, clothing, and pose as specified.`
+          text: `Using the person's face from the provided photo, ${prompt}\n\nIMPORTANT: Preserve the person's exact facial expression, facial features, skin tone, eye color, head angle, and overall likeness. Do NOT alter the smile, mouth position, or any facial expression. Only change the background, lighting, clothing, and pose as specified.`
         },
         {
           inlineData: {
