@@ -70,65 +70,146 @@ export function Login() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex">
-      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-12">
+      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-12 overflow-hidden">
         <div className="grid grid-cols-3 gap-4 max-w-2xl">
-          <div className="col-span-1 space-y-4">
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
+          <div className="col-span-1 overflow-hidden">
+            <div className="animate-scroll-slow space-y-4">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-square bg-gray-900 rounded-2xl"></div>
           </div>
 
-          <div className="col-span-1 space-y-4">
-            <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-[3/4]  bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
+          <div className="col-span-1 overflow-hidden">
+            <div className="animate-scroll-medium space-y-4">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1687675/pexels-photo-1687675.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1687675/pexels-photo-1687675.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="col-span-1 space-y-4">
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-square bg-gray-300 rounded-2xl"></div>
-            <div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />
+          <div className="col-span-1 overflow-hidden">
+            <div className="animate-scroll-fast space-y-4">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+                <img
+                  src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Professional headshot"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

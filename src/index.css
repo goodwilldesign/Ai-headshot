@@ -16,3 +16,32 @@
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out forwards;
 }
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-scroll-slow {
+  animation: scroll-up 30s linear infinite;
+}
+
+.animate-scroll-medium {
+  animation: scroll-up 25s linear infinite;
+}
+
+.animate-scroll-fast {
+  animation: scroll-up 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-slow,
+  .animate-scroll-medium,
+  .animate-scroll-fast {
+    animation: none;
+  }
+}
