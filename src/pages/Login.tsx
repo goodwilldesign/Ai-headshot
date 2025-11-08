@@ -73,7 +73,7 @@ export function Login() {
       <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-8 xl:p-12 overflow-hidden relative">
         <div className="grid grid-cols-3 gap-3 xl:gap-4 max-w-2xl h-[600px]">
           <div className="col-span-1 overflow-hidden h-full relative">
-            <div className="animate-scroll-slow space-y-3 xl:space-y-4 absolute">
+            <div className="animate-scroll-slow space-y-3 xl:space-y-4 absolute w-full">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
@@ -120,7 +120,7 @@ export function Login() {
           </div>
 
           <div className="col-span-1 overflow-hidden h-full relative">
-            <div className="animate-scroll-medium space-y-3 xl:space-y-4 absolute">
+            <div className="animate-scroll-medium space-y-3 xl:space-y-4 absolute w-full">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
@@ -167,7 +167,7 @@ export function Login() {
           </div>
 
           <div className="col-span-1 overflow-hidden h-full relative">
-            <div className="animate-scroll-fast space-y-3 xl:space-y-4 absolute">
+            <div className="animate-scroll-fast space-y-3 xl:space-y-4 absolute w-full">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
