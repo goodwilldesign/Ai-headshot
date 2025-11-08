@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import type { GenerationConfig } from '../types';
 
 const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
@@ -8,7 +8,7 @@ if (!apiKey || apiKey === 'your_google_gemini_api_key_here') {
 }
 
 const genAI = apiKey && apiKey !== 'your_google_gemini_api_key_here'
-  ? new GoogleGenerativeAI(apiKey)
+  ? new GoogleGenAI({ apiKey })
   : null;
 
 function buildPrompt(config: GenerationConfig): string {
@@ -76,20 +76,21 @@ function buildPrompt(config: GenerationConfig): string {
   const poseDesc = config.pose ? poseDescriptions[config.pose] || config.pose : 'with natural professional posture';
   const framingDesc = config.framing ? framingDescriptions[config.framing] || config.framing : 'headshot framing (head and shoulders)';
 
-  return `IMPORTANT: Only generate this image if the input shows a real human person. If the image contains cartoons, illustrations, drawings, products, objects, or anything other than a real human photograph, refuse to generate and return an error.
+  return `Create a professional headshot portrait photograph of a person ${wardrobeDesc} ${colorDesc}, ${poseDesc}, in a ${presetDesc}. Use ${framingDesc}.
 
-Create a professional portrait of this real human person ${wardrobeDesc} ${colorDesc}, ${poseDesc}, in a ${presetDesc}. Use ${framingDesc}.
-
-CRITICAL BACKGROUND REQUIREMENTS:
+CRITICAL REQUIREMENTS:
+- Photorealistic, high-resolution professional photography
 - The background MUST seamlessly blend with the subject
-- Use natural depth of field with subtle background blur (bokeh effect)
-- Ensure proper lighting transition between subject and background
+- Natural depth of field with subtle background blur (bokeh effect)
+- Professional lighting with soft shadows
 - The background should be contextually appropriate and naturally integrated
-- Avoid harsh edges or obvious compositing artifacts
-- Maintain consistent color temperature throughout the image
-- Create realistic shadows and ambient occlusion where the subject meets the background
+- Consistent color temperature throughout the image
+- Realistic shadows and natural ambient lighting
+- Sharp focus on face and eyes
+- Professional posture and natural expression
+- Suitable for LinkedIn profiles, corporate websites, or business cards
 
-The photo should be high quality, professionally lit, and suitable for LinkedIn profiles, corporate websites, or business cards. Maintain the person's exact facial features, skin tone, expressions, and identity while transforming the setting, attire, pose, and framing as specified. Only proceed if the input is a photograph of a real human being.`;
+Style: Professional corporate photography, magazine quality, high-end business portrait`;
 }
 
 export async function generateHeadshots(
@@ -101,54 +102,38 @@ export async function generateHeadshots(
   }
 
   try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash-image'
-    });
-
-    const imageData = await fileToGenerativePart(imageFile);
     const prompt = buildPrompt(config);
+
+    console.log('Generating headshot with prompt:', prompt);
+
+    const response = await genAI.models.generateImages({
+      model: 'imagen-3.0-generate-001',
+      prompt: prompt,
+      config: {
+        numberOfImages: 1,
+        aspectRatio: '3:4',
+        safetyFilterLevel: 'block_some',
+      },
+    });
 
     const results: string[] = [];
 
-    const result = await model.generateContent({
-      contents: [{
-        role: 'user',
-        parts: [
-          { text: prompt },
-          imageData
-        ]
-      }],
-      generationConfig: {
-        temperature: 0.9,
-        topK: 64,
-        topP: 0.95,
-      }
-    });
-
-    const response = result.response;
-    console.log('Gemini response:', response);
-
-    if (response.candidates && response.candidates[0]) {
-      const candidate = response.candidates[0];
-
-      if (candidate.content && candidate.content.parts) {
-        for (const part of candidate.content.parts) {
-          if (part.inlineData && part.inlineData.data) {
-            const base64Image = part.inlineData.data;
-            const mimeType = part.inlineData.mimeType || 'image/jpeg';
-            const dataUrl = `data:${mimeType};base64,${base64Image}`;
-            results.push(dataUrl);
-            break;
-          }
+    if (response.generatedImages && response.generatedImages.length > 0) {
+      for (const generatedImage of response.generatedImages) {
+        if (generatedImage.image?.imageBytes) {
+          const base64Image = generatedImage.image.imageBytes;
+          const dataUrl = `data:image/png;base64,${base64Image}`;
+          results.push(dataUrl);
         }
       }
     }
 
     if (results.length === 0) {
-      console.warn('Gemini did not return images in expected format');
-      throw new Error('Gemini API did not generate images. The model may not support image generation yet.');
+      console.warn('Imagen API did not return images in expected format');
+      throw new Error('Imagen API did not generate images.');
     }
 
+    console.log(`Successfully generated ${results.length} image(s)`);
     return results;
   } catch (error) {
     console.error('Error generating headshots:', error);
@@ -156,22 +141,6 @@ export async function generateHeadshots(
   }
 }
 
-async function fileToGenerativePart(file: File): Promise<{ inlineData: { data: string; mimeType: string } }> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64 = (reader.result as string).split(',')[1];
-      resolve({
-        inlineData: {
-          data: base64,
-          mimeType: file.type
-        }
-      });
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
 
 export function createMockImages(): string[] {
   return [
