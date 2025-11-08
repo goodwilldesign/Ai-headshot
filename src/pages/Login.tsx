@@ -87,12 +87,8 @@ export function Login() {
                 className="w-full h-full object-cover"
               />
             </div>
-<div className="aspect-square bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
-              <img
-                src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
-                alt="Professional headshot"
-                className="w-full h-full object-cover"
-              />          </div>
+            <div className="aspect-square bg-gray-900 rounded-2xl"></div>
+          </div>
 
           <div className="col-span-1 space-y-4">
             <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
@@ -104,7 +100,7 @@ export function Login() {
             </div>
             <div className="aspect-square bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
               <img
-                src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400"
+                src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
                 alt="Professional headshot"
                 className="w-full h-full object-cover"
               />
