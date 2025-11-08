@@ -87,7 +87,7 @@ export function Login() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="aspect-square bg-gray-900 rounded-2xl"></div>
+            <div className="aspect-square bg-gray-300 rounded-2xl"></div>
           </div>
 
           <div className="col-span-1 space-y-4">
