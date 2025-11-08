@@ -12,8 +12,9 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isProcessing, setIsProcessing] = useState(false);
-  const [initialZoom] = useState(1.2);
+  const [initialZoom, setInitialZoom] = useState(1.2);
   const [pinchStart, setPinchStart] = useState<{ distance: number; zoom: number } | null>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -110,9 +111,17 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
       newZoom = cropWidth / img.naturalWidth * (container.width / cropWidth) * 1.1;
     }
 
-    setZoom(Math.max(0.5, Math.min(3, newZoom)));
+    const calculatedZoom = Math.max(0.5, Math.min(3, newZoom));
+    setZoom(calculatedZoom);
+    setInitialZoom(calculatedZoom);
     setPosition({ x: 0, y: 0 });
   };
+
+  useEffect(() => {
+    if (imageLoaded && imageRef.current && containerRef.current) {
+      handleAutoFit();
+    }
+  }, [imageLoaded]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -260,6 +269,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
             maxWidth: 'none',
           }}
           draggable={false}
+          onLoad={() => setImageLoaded(true)}
         />
 
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
