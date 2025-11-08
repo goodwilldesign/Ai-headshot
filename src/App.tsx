@@ -172,10 +172,10 @@ function App() {
     if (!image) return;
 
     const index = generatedImages.indexOf(image);
-    const filename = getDownloadFilename(index);
+    const filename = getDownloadFilename(selectedPreset, index);
 
     try {
-      await downloadImage(image.url, filename);
+      downloadImage(image.url, filename);
     } catch (err) {
       console.error('Download error:', err);
       setError('Failed to download image');
