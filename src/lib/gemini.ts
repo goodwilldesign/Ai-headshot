@@ -102,13 +102,28 @@ export async function generateHeadshots(
   }
 
   try {
+    const imageBytes = await imageFile.arrayBuffer();
+    const base64Image = btoa(
+      new Uint8Array(imageBytes).reduce((data, byte) => data + String.fromCharCode(byte), '')
+    );
+
     const prompt = buildPrompt(config);
 
     console.log('Generating headshot with prompt:', prompt);
 
     const response = await genAI.models.generateContent({
       model: 'gemini-2.5-flash-image',
-      contents: prompt,
+      contents: [
+        {
+          text: `Using the person's face from the provided photo, ${prompt}\n\nIMPORTANT: Preserve the person's facial features, skin tone, eye color, and overall likeness. Only change the background, lighting, clothing, and pose as specified.`
+        },
+        {
+          inlineData: {
+            mimeType: imageFile.type,
+            data: base64Image
+          }
+        }
+      ],
     });
 
     const results: string[] = [];
@@ -125,8 +140,8 @@ export async function generateHeadshots(
     }
 
     if (results.length === 0) {
-      console.warn('Imagen API did not return images in expected format');
-      throw new Error('Imagen API did not generate images.');
+      console.warn('Gemini API did not return images in expected format');
+      throw new Error('Gemini API did not generate images.');
     }
 
     console.log(`Successfully generated ${results.length} image(s)`);
