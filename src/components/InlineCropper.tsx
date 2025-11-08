@@ -101,15 +101,15 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
     const cropHeight = cropWidth / aspectRatio;
 
     const img = imageRef.current;
-    const imgAspect = img.naturalWidth / img.naturalHeight;
-    const cropAspect = cropWidth / cropHeight;
+    const imgWidth = img.naturalWidth;
+    const imgHeight = img.naturalHeight;
 
-    let newZoom: number;
-    if (imgAspect > cropAspect) {
-      newZoom = cropHeight / img.naturalHeight * (container.height / cropHeight) * 1.1;
-    } else {
-      newZoom = cropWidth / img.naturalWidth * (container.width / cropWidth) * 1.1;
-    }
+    // Calculate zoom to fit the image within the crop box
+    const zoomToFitWidth = cropWidth / imgWidth;
+    const zoomToFitHeight = cropHeight / imgHeight;
+
+    // Use the larger zoom value to ensure the entire image fits
+    const newZoom = Math.max(zoomToFitWidth, zoomToFitHeight) * (container.width / cropWidth);
 
     const calculatedZoom = Math.max(0.5, Math.min(3, newZoom));
     setZoom(calculatedZoom);
