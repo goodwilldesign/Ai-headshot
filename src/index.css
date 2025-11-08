@@ -28,14 +28,17 @@
 
 .animate-scroll-slow {
   animation: scroll-up 30s linear infinite;
+  will-change: transform;
 }
 
 .animate-scroll-medium {
   animation: scroll-up 25s linear infinite;
+  will-change: transform;
 }
 
 .animate-scroll-fast {
   animation: scroll-up 20s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,5 +46,6 @@
   .animate-scroll-medium,
   .animate-scroll-fast {
     animation: none;
+    will-change: auto;
   }
 }

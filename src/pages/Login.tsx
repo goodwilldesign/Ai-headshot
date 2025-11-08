@@ -69,11 +69,11 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
-      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-12 overflow-hidden">
-        <div className="grid grid-cols-3 gap-4 max-w-2xl">
-          <div className="col-span-1 overflow-hidden">
-            <div className="animate-scroll-slow space-y-4">
+    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
+      <div className="hidden lg:flex lg:flex-1 bg-gray-200 items-center justify-center p-8 xl:p-12 overflow-hidden relative">
+        <div className="grid grid-cols-3 gap-3 xl:gap-4 max-w-2xl h-[600px]">
+          <div className="col-span-1 overflow-hidden h-full relative">
+            <div className="animate-scroll-slow space-y-3 xl:space-y-4 absolute">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
@@ -119,8 +119,8 @@ export function Login() {
             </div>
           </div>
 
-          <div className="col-span-1 overflow-hidden">
-            <div className="animate-scroll-medium space-y-4">
+          <div className="col-span-1 overflow-hidden h-full relative">
+            <div className="animate-scroll-medium space-y-3 xl:space-y-4 absolute">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
@@ -166,8 +166,8 @@ export function Login() {
             </div>
           </div>
 
-          <div className="col-span-1 overflow-hidden">
-            <div className="animate-scroll-fast space-y-4">
+          <div className="col-span-1 overflow-hidden h-full relative">
+            <div className="animate-scroll-fast space-y-3 xl:space-y-4 absolute">
               <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
                 <img
                   src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
@@ -215,21 +215,21 @@ export function Login() {
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-8">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
         <div className="w-full max-w-md">
-          <div className="bg-white rounded-3xl shadow-2xl p-10">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-                <Camera className="w-6 h-6 text-white" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
+            <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+                <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900">PhotoBooth</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">PhotoBooth</h1>
             </div>
 
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
+            <div className="mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 {isForgotPassword ? 'Reset Password' : isSignUp ? 'Create Account' : 'Sign In'}
               </h2>
-              <p className="text-gray-500">
+              <p className="text-sm sm:text-base text-gray-500">
                 {isForgotPassword
                   ? 'Enter your email to receive a reset link'
                   : isSignUp
@@ -239,7 +239,7 @@ export function Login() {
             </div>
 
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+              <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2 sm:gap-3">
                 <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <p className="text-red-800 font-medium text-sm">Error</p>
@@ -255,7 +255,7 @@ export function Login() {
             )}
 
             {success && (
-              <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3">
+              <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-2 sm:gap-3">
                 <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -274,7 +274,7 @@ export function Login() {
               </div>
             )}
 
-            <form onSubmit={handleEmailAuth} className="space-y-5 mb-6">
+            <form onSubmit={handleEmailAuth} className="space-y-4 sm:space-y-5 mb-5 sm:mb-6">
               <div>
                 <label htmlFor="email" className="block text-sm text-gray-500 mb-2">
                   Email Address
@@ -286,7 +286,7 @@ export function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   disabled={loading}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
                   placeholder="hellomanjurul@gmail.com"
                 />
               </div>
@@ -318,7 +318,7 @@ export function Login() {
                       required
                       disabled={loading}
                       minLength={6}
-                      className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-10 sm:pr-12 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
                       placeholder="••••••••"
                     />
                     <button
@@ -339,7 +339,7 @@ export function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3.5 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 sm:py-3.5 text-sm sm:text-base rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -354,7 +354,7 @@ export function Login() {
 
             {!isForgotPassword && (
               <>
-                <div className="relative mb-6">
+                <div className="relative mb-5 sm:mb-6">
                   <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-gray-200"></div>
                   </div>
@@ -363,11 +363,11 @@ export function Login() {
                   </div>
                 </div>
 
-                <div className="flex gap-3 mb-6">
+                <div className="flex flex-col sm:flex-row gap-3 mb-5 sm:mb-6">
                   <button
                     onClick={handleGoogleSignIn}
                     disabled={loading}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                   >
                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                       <path
@@ -393,7 +393,7 @@ export function Login() {
                   <button
                     onClick={handleLinkedInSignIn}
                     disabled={loading}
-                    className="flex items-center justify-center px-4 py-3 bg-gray-900 hover:bg-gray-800 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center px-4 py-2.5 sm:py-3 bg-gray-900 hover:bg-gray-800 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
