@@ -146,12 +146,14 @@ export function Login() {
 
             <div className="mb-8">
               <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                {isForgotPassword ? 'Reset Password' : 'Sign In'}
+                {isForgotPassword ? 'Reset Password' : isSignUp ? 'Create Account' : 'Sign In'}
               </h2>
               <p className="text-gray-500">
                 {isForgotPassword
                   ? 'Enter your email to receive a reset link'
-                  : 'Create your next headshot'}
+                  : isSignUp
+                  ? 'Sign up to start creating professional headshots'
+                  : 'Welcome back! Sign in to continue'}
               </p>
             </div>
 
@@ -264,7 +266,7 @@ export function Login() {
                     <span>Please wait...</span>
                   </>
                 ) : (
-                  <span>{isForgotPassword ? 'Send Reset Link' : 'Sign in'}</span>
+                  <span>{isForgotPassword ? 'Send Reset Link' : isSignUp ? 'Create Account' : 'Sign in'}</span>
                 )}
               </button>
             </form>
@@ -319,7 +321,7 @@ export function Login() {
                 </div>
 
                 <div className="text-center">
-                  <span className="text-gray-500 text-sm">Don't have an account? </span>
+                  <span className="text-gray-500 text-sm">{isSignUp ? 'Already have an account? ' : "Don't have an account? "}</span>
                   <button
                     onClick={() => {
                       setIsSignUp(!isSignUp);
@@ -328,7 +330,7 @@ export function Login() {
                     }}
                     className="text-sm text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
                   >
-                    Log in
+                    {isSignUp ? 'Sign in' : 'Sign up'}
                   </button>
                 </div>
               </>
