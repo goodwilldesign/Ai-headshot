@@ -75,8 +75,9 @@ function buildPrompt(config: GenerationConfig): string {
   const colorDesc = colorDescriptions[config.dressColor] || config.dressColor;
   const poseDesc = config.pose ? poseDescriptions[config.pose] || config.pose : 'with natural professional posture';
   const framingDesc = config.framing ? framingDescriptions[config.framing] || config.framing : 'headshot framing (head and shoulders)';
+  const customInstructionsText = config.customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${config.customInstructions}` : '';
 
-  return `Create a professional headshot portrait photograph of a person ${wardrobeDesc} ${colorDesc}, ${poseDesc}, in a ${presetDesc}. Use ${framingDesc}.
+  return `Create a professional headshot portrait photograph of a person ${wardrobeDesc} ${colorDesc}, ${poseDesc}, in a ${presetDesc}. Use ${framingDesc}.${customInstructionsText}
 
 CRITICAL REQUIREMENTS:
 - Photorealistic, high-resolution professional photography

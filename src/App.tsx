@@ -23,6 +23,7 @@ function App() {
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [selectedPose, setSelectedPose] = useState<string>('');
   const [selectedFraming, setSelectedFraming] = useState<string>('');
+  const [customInstructions, setCustomInstructions] = useState<string>('');
 
   const [generationStatus, setGenerationStatus] = useState<GenerationStatus>('idle');
   const [generatedImages, setGeneratedImages] = useState<GeneratedImage[]>([]);
@@ -59,6 +60,7 @@ function App() {
     setSelectedColor('');
     setSelectedPose('');
     setSelectedFraming('');
+    setCustomInstructions('');
     setError(null);
     setGeneratedImages([]);
   };
@@ -88,6 +90,7 @@ function App() {
         preset: selectedPreset,
         wardrobe: selectedWardrobe,
         dressColor: selectedColor,
+        customInstructions: customInstructions,
       });
 
       setCurrentGenerationId(generation.id);
@@ -99,6 +102,7 @@ function App() {
           dressColor: selectedColor,
           pose: selectedPose,
           framing: selectedFraming,
+          customInstructions: customInstructions,
         });
 
         const uploadedUrls: string[] = [];
@@ -199,6 +203,7 @@ function App() {
     setGenerationStatus('idle');
     setError(null);
     setCurrentGenerationId(null);
+    setCustomInstructions('');
   };
 
   const isProcessing = generationStatus === 'uploading' || generationStatus === 'processing';
@@ -305,11 +310,13 @@ function App() {
                   selectedColor={selectedColor}
                   selectedPose={selectedPose}
                   selectedFraming={selectedFraming}
+                  customInstructions={customInstructions}
                   onPresetChange={setSelectedPreset}
                   onWardrobeChange={setSelectedWardrobe}
                   onColorChange={setSelectedColor}
                   onPoseChange={setSelectedPose}
                   onFramingChange={setSelectedFraming}
+                  onCustomInstructionsChange={setCustomInstructions}
                   onGenerate={handleGenerate}
                   disabled={isProcessing || !croppedPreviewUrl}
                 />

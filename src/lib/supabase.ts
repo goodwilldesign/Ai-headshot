@@ -86,6 +86,7 @@ export async function createHeadshotGeneration(config: {
   dressColor: string;
   pose?: string;
   framing?: string;
+  customInstructions?: string;
 }): Promise<{ id: string }> {
   try {
     const { data: { user } } = await supabase.auth.getUser();
@@ -105,6 +106,7 @@ export async function createHeadshotGeneration(config: {
           dress_color: config.dressColor,
           pose: config.pose,
           framing: config.framing,
+          custom_instructions: config.customInstructions,
           status: 'processing',
         }
       ])

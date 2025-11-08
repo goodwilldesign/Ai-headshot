@@ -28,6 +28,7 @@ export interface GenerationConfig {
   dressColor: string;
   pose?: string;
   framing?: string;
+  customInstructions?: string;
 }
 
 export interface GeneratedImage {
