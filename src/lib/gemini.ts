@@ -106,23 +106,19 @@ export async function generateHeadshots(
 
     console.log('Generating headshot with prompt:', prompt);
 
-    const response = await genAI.models.generateImages({
-      model: 'imagen-4.0-generate-001',
-      prompt: prompt,
-      config: {
-        numberOfImages: 1,
-        aspectRatio: '3:4',
-        safetyFilterLevel: 'block_some',
-      },
+    const response = await genAI.models.generateContent({
+      model: 'gemini-2.5-flash-image',
+      contents: prompt,
     });
 
     const results: string[] = [];
 
-    if (response.generatedImages && response.generatedImages.length > 0) {
-      for (const generatedImage of response.generatedImages) {
-        if (generatedImage.image?.imageBytes) {
-          const base64Image = generatedImage.image.imageBytes;
-          const dataUrl = `data:image/png;base64,${base64Image}`;
+    if (response.candidates && response.candidates.length > 0) {
+      for (const part of response.candidates[0].content.parts) {
+        if (part.inlineData?.data) {
+          const base64Image = part.inlineData.data;
+          const mimeType = part.inlineData.mimeType || 'image/png';
+          const dataUrl = `data:${mimeType};base64,${base64Image}`;
           results.push(dataUrl);
         }
       }
