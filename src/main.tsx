@@ -22,6 +22,8 @@ function Root() {
       // Give Supabase time to process the OAuth callback
       const timer = setTimeout(() => {
         setIsOAuthCallback(false);
+        // Clean up the URL by removing the hash fragment
+        window.history.replaceState(null, '', window.location.pathname);
       }, 3000); // Wait up to 3 seconds for auth to settle
 
       return () => clearTimeout(timer);
