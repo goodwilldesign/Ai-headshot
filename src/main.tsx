@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { AdminApp } from './AdminApp.tsx';
 import { Login } from './pages/Login.tsx';
 import { AuthProvider, useAuth } from './contexts/AuthContext.tsx';
 import { CreditProvider } from './contexts/CreditContext.tsx';
@@ -12,26 +13,20 @@ function Root() {
   const [isOAuthCallback, setIsOAuthCallback] = useState(false);
 
   useEffect(() => {
-    // Check if this is an OAuth callback by looking for hash fragments
-    // Supabase OAuth adds #access_token or other hash parameters
     const hasOAuthHash = window.location.hash.includes('access_token') ||
                          window.location.hash.includes('error');
 
     if (hasOAuthHash) {
       setIsOAuthCallback(true);
-      // Give Supabase time to process the OAuth callback
       const timer = setTimeout(() => {
         setIsOAuthCallback(false);
-        // Clean up the URL by removing the hash fragment
         window.history.replaceState(null, '', window.location.pathname);
-      }, 3000); // Wait up to 3 seconds for auth to settle
+      }, 3000);
 
       return () => clearTimeout(timer);
     }
   }, []);
 
-  // Show loading state while authentication is being processed
-  // This includes: initial load, OAuth callbacks, and when user state is being determined
   if (loading || isOAuthCallback) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-gray-100 flex items-center justify-center">
@@ -47,6 +42,10 @@ function Root() {
 
   if (!user) {
     return <Login />;
+  }
+
+  if (window.location.pathname.startsWith('/admin')) {
+    return <AdminApp />;
   }
 
   return (
