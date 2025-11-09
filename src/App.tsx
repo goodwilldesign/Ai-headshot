@@ -217,7 +217,7 @@ function App() {
               <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold text-gray-800">AI Headshot Generator</h1>
+              <h1 className="text-base sm:text-lg font-bold text-gray-800">HeadshotGenius</h1>
             </div>
           </div>
 
