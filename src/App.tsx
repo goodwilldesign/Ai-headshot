@@ -9,9 +9,12 @@ import { UserMenu } from './components/UserMenu';
 import { uploadImageToStorage, uploadBase64ImageToStorage, createHeadshotGeneration, updateHeadshotGeneration } from './lib/supabase';
 import { generateHeadshots, createMockImages } from './lib/gemini';
 import { downloadImage, downloadAllImages, getDownloadFilename } from './lib/download';
+import { checkSufficientCredits, deductCredits, refundCredits } from './lib/credits';
+import { useCredits } from './contexts/CreditContext';
 import type { Preset, GeneratedImage, GenerationStatus } from './types';
 
 function App() {
+  const { balance, refreshBalance } = useCredits();
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [rawPreviewUrl, setRawPreviewUrl] = useState<string | null>(null);
   const [showCropper, setShowCropper] = useState(false);
@@ -71,9 +74,28 @@ function App() {
       return;
     }
 
-    // Immediately show processing state for instant UI feedback
+    const hasSufficientCredits = await checkSufficientCredits(10);
+    if (!hasSufficientCredits) {
+      setError(`Insufficient credits. You need 10 credits to generate headshots. Current balance: ${balance} credits`);
+      return;
+    }
+
     setGenerationStatus('processing');
     setError(null);
+
+    const deductResult = await deductCredits(
+      10,
+      'Headshot generation',
+      undefined
+    );
+
+    if (!deductResult.success) {
+      setError(deductResult.error || 'Failed to deduct credits');
+      setGenerationStatus('idle');
+      return;
+    }
+
+    await refreshBalance();
 
     try {
       const croppedFile = new File([croppedBlob], uploadedFile?.name || 'photo.jpg', {
@@ -161,6 +183,9 @@ function App() {
       const errorMessage = err instanceof Error ? err.message : 'Failed to generate headshots';
       setError(errorMessage);
       setGenerationStatus('error');
+
+      await refundCredits(10, 'Refund for failed generation', currentGenerationId || undefined);
+      await refreshBalance();
 
       if (currentGenerationId) {
         await updateHeadshotGeneration(currentGenerationId, {

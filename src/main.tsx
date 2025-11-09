@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { Login } from './pages/Login.tsx';
 import { AuthProvider, useAuth } from './contexts/AuthContext.tsx';
+import { CreditProvider } from './contexts/CreditContext.tsx';
 import { ProtectedRoute } from './components/ProtectedRoute.tsx';
 import './index.css';
 
@@ -26,7 +27,9 @@ function Root() {
 
   return (
     <ProtectedRoute>
-      <App />
+      <CreditProvider>
+        <App />
+      </CreditProvider>
     </ProtectedRoute>
   );
 }

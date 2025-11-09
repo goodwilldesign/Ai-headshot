@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { X, Trash2, Loader } from 'lucide-react';
+import { X, Trash2, Loader, History, Coins } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { getReadableErrorMessage, retryQuery } from '../lib/database-utils';
+import { CreditHistoryTab } from './CreditHistoryTab';
 
 interface HistoryItem {
   id: string;
@@ -22,6 +23,7 @@ interface HistoryModalProps {
 }
 
 export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
+  const [activeTab, setActiveTab] = useState<'generations' | 'credits'>('generations');
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -31,13 +33,13 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
   const ITEMS_PER_PAGE = 5;
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && activeTab === 'generations') {
       setHistory([]);
       setPage(0);
       setHasMore(true);
       fetchHistory(0);
     }
-  }, [isOpen]);
+  }, [isOpen, activeTab]);
 
   const fetchHistory = async (pageNum: number) => {
     setLoading(true);
@@ -145,7 +147,7 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col">
         <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-800">Generation History</h2>
+          <h2 className="text-xl font-bold text-gray-800">History</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
@@ -154,8 +156,47 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
           </button>
         </div>
 
+        <div className="border-b border-gray-200">
+          <div className="flex">
+            <button
+              onClick={() => setActiveTab('generations')}
+              className={`flex-1 px-6 py-3 text-sm font-medium transition-colors relative ${
+                activeTab === 'generations'
+                  ? 'text-blue-600'
+                  : 'text-gray-600 hover:text-gray-800'
+              }`}
+            >
+              <div className="flex items-center justify-center gap-2">
+                <History className="w-4 h-4" />
+                <span>Generations</span>
+              </div>
+              {activeTab === 'generations' && (
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600" />
+              )}
+            </button>
+            <button
+              onClick={() => setActiveTab('credits')}
+              className={`flex-1 px-6 py-3 text-sm font-medium transition-colors relative ${
+                activeTab === 'credits'
+                  ? 'text-blue-600'
+                  : 'text-gray-600 hover:text-gray-800'
+              }`}
+            >
+              <div className="flex items-center justify-center gap-2">
+                <Coins className="w-4 h-4" />
+                <span>Credit History</span>
+              </div>
+              {activeTab === 'credits' && (
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600" />
+              )}
+            </button>
+          </div>
+        </div>
+
         <div className="flex-1 overflow-y-auto p-6">
-          {loading ? (
+          {activeTab === 'credits' ? (
+            <CreditHistoryTab />
+          ) : loading ? (
             <div className="flex items-center justify-center py-12">
               <Loader className="w-8 h-8 text-blue-500 animate-spin" />
             </div>
