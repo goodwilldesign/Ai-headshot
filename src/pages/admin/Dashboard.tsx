@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AdminLayout } from '../../components/AdminLayout';
 import { getAdminStats } from '../../lib/admin';
-import { Users, DollarSign, Zap, Image, TrendingUp, UserPlus } from 'lucide-react';
+import { Users, DollarSign, Zap, Image, TrendingUp, UserPlus, Package, MessageSquare } from 'lucide-react';
 
 interface StatCardProps {
   title: string;
