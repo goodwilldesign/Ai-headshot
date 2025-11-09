@@ -51,11 +51,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             const fullName = userMetadata?.full_name || userMetadata?.name || 'User';
             const profileImageUrl = userMetadata?.avatar_url || userMetadata?.picture || null;
 
-            await supabase.from('user_profiles').insert({
-              user_id: session.user.id,
-              full_name: fullName,
-              profile_image_url: profileImageUrl,
+            // Use the secure function to create profile
+            const { error: profileError } = await supabase.rpc('create_user_profile', {
+              p_user_id: session.user.id,
+              p_full_name: fullName,
+              p_profile_image_url: profileImageUrl,
             });
+
+            if (profileError) {
+              console.error('Profile creation error:', profileError);
+            }
           }
         }
 
@@ -96,10 +101,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      const { error: profileError } = await supabase.from('user_profiles').insert({
-        user_id: authData.user.id,
-        full_name: fullName,
-        profile_image_url: profileImageUrl,
+      const { error: profileError } = await supabase.rpc('create_user_profile', {
+        p_user_id: authData.user.id,
+        p_full_name: fullName,
+        p_profile_image_url: profileImageUrl,
       });
 
       if (profileError) {
