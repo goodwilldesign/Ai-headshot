@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Camera, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react';
+import { Camera, Eye, EyeOff, AlertCircle, Loader2, Upload, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 export function Login() {
@@ -7,12 +7,36 @@ export function Login() {
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [profileImage, setProfileImage] = useState<File | null>(null);
+  const [profileImagePreview, setProfileImagePreview] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
   const { signIn, signUp, signInWithGoogle, signInWithLinkedIn, resetPassword } = useAuth();
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setError('Image size should be less than 5MB');
+        return;
+      }
+      setProfileImage(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setProfileImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const clearProfileImage = () => {
+    setProfileImage(null);
+    setProfileImagePreview(null);
+  };
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,12 +57,21 @@ export function Login() {
           setEmail('');
         }
       } else {
-        const { error } = isSignUp
-          ? await signUp(email, password)
-          : await signIn(email, password);
-
-        if (error) {
-          setError(error.message);
+        if (isSignUp) {
+          if (!fullName.trim()) {
+            setError('Please enter your full name');
+            setLoading(false);
+            return;
+          }
+          const { error } = await signUp(email, password, fullName, profileImage);
+          if (error) {
+            setError(error.message);
+          }
+        } else {
+          const { error } = await signIn(email, password);
+          if (error) {
+            setError(error.message);
+          }
         }
       }
     } catch (err) {
@@ -275,6 +308,68 @@ export function Login() {
             )}
 
             <form onSubmit={handleEmailAuth} className="space-y-4 sm:space-y-5 mb-5 sm:mb-6">
+              {isSignUp && (
+                <div>
+                  <label htmlFor="fullName" className="block text-sm text-gray-500 mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                    disabled={loading}
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                    placeholder="John Doe"
+                  />
+                </div>
+              )}
+
+              {isSignUp && (
+                <div>
+                  <label className="block text-sm text-gray-500 mb-2">
+                    Profile Picture (Optional)
+                  </label>
+                  <div className="flex items-center gap-4">
+                    {profileImagePreview ? (
+                      <div className="relative">
+                        <img
+                          src={profileImagePreview}
+                          alt="Profile preview"
+                          className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+                        />
+                        <button
+                          type="button"
+                          onClick={clearProfileImage}
+                          className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="w-20 h-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                        <Camera className="w-8 h-8 text-gray-400" />
+                      </div>
+                    )}
+                    <label className="flex-1">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        disabled={loading}
+                        className="hidden"
+                      />
+                      <div className="cursor-pointer px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm font-medium">
+                        <Upload className="w-4 h-4" />
+                        <span>Upload Image</span>
+                      </div>
+                    </label>
+                  </div>
+                  <p className="text-xs text-gray-400 mt-1">Max size: 5MB</p>
+                </div>
+              )}
+
               <div>
                 <label htmlFor="email" className="block text-sm text-gray-500 mb-2">
                   Email Address
@@ -408,6 +503,9 @@ export function Login() {
                       setIsSignUp(!isSignUp);
                       setError(null);
                       setSuccess(null);
+                      setFullName('');
+                      setProfileImage(null);
+                      setProfileImagePreview(null);
                     }}
                     className="text-sm text-blue-600 hover:text-blue-700 font-semibold transition-colors"
                   >

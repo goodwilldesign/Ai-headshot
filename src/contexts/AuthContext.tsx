@@ -6,7 +6,7 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>;
+  signUp: (email: string, password: string, fullName: string, profileImage: File | null) => Promise<{ error: AuthError | null }>;
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>;
   signInWithGoogle: () => Promise<{ error: AuthError | null }>;
   signInWithLinkedIn: () => Promise<{ error: AuthError | null }>;
@@ -28,10 +28,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       (async () => {
         setSession(session);
         setUser(session?.user ?? null);
+
+        if (event === 'SIGNED_IN' && session?.user) {
+          const { data: existingProfile } = await supabase
+            .from('user_profiles')
+            .select('id')
+            .eq('user_id', session.user.id)
+            .maybeSingle();
+
+          if (!existingProfile) {
+            const userMetadata = session.user.user_metadata;
+            const fullName = userMetadata?.full_name || userMetadata?.name || 'User';
+            const profileImageUrl = userMetadata?.avatar_url || userMetadata?.picture || null;
+
+            await supabase.from('user_profiles').insert({
+              user_id: session.user.id,
+              full_name: fullName,
+              profile_image_url: profileImageUrl,
+            });
+          }
+        }
+
         setLoading(false);
       })();
     });
@@ -39,12 +60,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-    });
-    return { error };
+  const signUp = async (email: string, password: string, fullName: string, profileImage: File | null) => {
+    try {
+      const { data: authData, error: authError } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (authError) return { error: authError };
+      if (!authData.user) return { error: { message: 'User creation failed' } as AuthError };
+
+      let profileImageUrl: string | null = null;
+
+      if (profileImage) {
+        const fileExt = profileImage.name.split('.').pop();
+        const fileName = `${authData.user.id}-${Date.now()}.${fileExt}`;
+        const filePath = `profile-images/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('uploads')
+          .upload(filePath, profileImage);
+
+        if (!uploadError) {
+          const { data: { publicUrl } } = supabase.storage
+            .from('uploads')
+            .getPublicUrl(filePath);
+          profileImageUrl = publicUrl;
+        }
+      }
+
+      const { error: profileError } = await supabase.from('user_profiles').insert({
+        user_id: authData.user.id,
+        full_name: fullName,
+        profile_image_url: profileImageUrl,
+      });
+
+      if (profileError) {
+        console.error('Profile creation error:', profileError);
+      }
+
+      return { error: null };
+    } catch (err) {
+      return { error: err as AuthError };
+    }
   };
 
   const signIn = async (email: string, password: string) => {
@@ -60,6 +118,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/`,
+        queryParams: {
+          access_type: 'offline',
+          prompt: 'consent',
+        },
       },
     });
     return { error };

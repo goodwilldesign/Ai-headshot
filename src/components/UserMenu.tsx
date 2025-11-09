@@ -3,10 +3,17 @@ import { LogOut, User, ChevronDown, Coins } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCredits } from '../contexts/CreditContext';
 import { CreditPurchaseModal } from './CreditPurchaseModal';
+import { supabase } from '../lib/supabase';
+
+interface UserProfile {
+  full_name: string;
+  profile_image_url: string | null;
+}
 
 export function UserMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [showCreditModal, setShowCreditModal] = useState(false);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const { user, signOut } = useAuth();
   const { balance, loading } = useCredits();
@@ -22,12 +29,30 @@ export function UserMenu() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    async function fetchUserProfile() {
+      if (user) {
+        const { data } = await supabase
+          .from('user_profiles')
+          .select('full_name, profile_image_url')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (data) {
+          setUserProfile(data);
+        }
+      }
+    }
+
+    fetchUserProfile();
+  }, [user]);
+
   const handleSignOut = async () => {
     await signOut();
     setIsOpen(false);
   };
 
-  const displayName = user?.email?.split('@')[0] || 'User';
+  const displayName = userProfile?.full_name || user?.email?.split('@')[0] || 'User';
   const userInitial = displayName.charAt(0).toUpperCase();
 
   const handleCreditClick = () => {
@@ -48,9 +73,17 @@ export function UserMenu() {
               {loading ? '...' : balance}
             </span>
           </div>
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-            {userInitial}
-          </div>
+          {userProfile?.profile_image_url ? (
+            <img
+              src={userProfile.profile_image_url}
+              alt={displayName}
+              className="w-8 h-8 rounded-full object-cover border-2 border-blue-500"
+            />
+          ) : (
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+              {userInitial}
+            </div>
+          )}
           <span className="hidden sm:block text-sm font-medium text-gray-700">{displayName}</span>
           <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
