@@ -100,15 +100,19 @@ export async function getAllUsers(
   roleFilter?: string
 ): Promise<{ users: UserProfile[]; total: number }> {
   try {
+    console.log('getAllUsers called with:', { limit, offset, searchTerm, roleFilter });
+
     let query = supabase
       .from('user_profiles')
       .select('*', { count: 'exact' });
 
     if (searchTerm) {
+      console.log('Applying search filter:', searchTerm);
       query = query.ilike('full_name', `%${searchTerm}%`);
     }
 
     if (roleFilter && roleFilter !== 'all') {
+      console.log('Applying role filter:', roleFilter);
       query = query.eq('role', roleFilter);
     }
 
@@ -116,7 +120,16 @@ export async function getAllUsers(
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
 
-    if (error) throw error;
+    if (error) {
+      console.error('Database error in getAllUsers:', error);
+      throw error;
+    }
+
+    console.log('getAllUsers result:', {
+      usersCount: data?.length,
+      totalCount: count,
+      users: data
+    });
 
     return {
       users: data || [],
