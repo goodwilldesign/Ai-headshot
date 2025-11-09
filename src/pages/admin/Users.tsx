@@ -25,12 +25,23 @@ export function AdminUsers() {
   async function loadUsers() {
     try {
       setLoading(true);
+      console.log('Users page loadUsers called with:', {
+        searchTerm,
+        roleFilter,
+        page,
+        pageSize
+      });
       const { users: data, total: count } = await getAllUsers(
         pageSize,
         page * pageSize,
         searchTerm,
         roleFilter
       );
+      console.log('Users page received:', {
+        usersCount: data.length,
+        totalCount: count,
+        firstUser: data[0]
+      });
       setUsers(data);
       setTotal(count);
     } catch (err) {
@@ -87,7 +98,10 @@ export function AdminUsers() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-white mb-2">User Management</h1>
-          <p className="text-gray-400">Manage user accounts and credits</p>
+          <p className="text-gray-400">
+            Manage user accounts and credits • Showing {users.length} of {total} users
+            {roleFilter !== 'all' && <span className="text-blue-400"> • Filtered by: {roleFilter}</span>}
+          </p>
         </div>
 
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-6">
