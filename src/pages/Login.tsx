@@ -74,42 +74,42 @@ export function Login() {
         <div className="grid grid-cols-3 gap-3 xl:gap-4 w-full max-w-3xl h-[750px]">
           <div className="overflow-hidden h-full">
             <div className="animate-scroll-slow space-y-3 xl:space-y-4">
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
@@ -121,42 +121,42 @@ export function Login() {
 
           <div className="overflow-hidden h-full">
             <div className="animate-scroll-medium space-y-3 xl:space-y-4">
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1687675/pexels-photo-1687675.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-900 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1687675/pexels-photo-1687675.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
@@ -168,42 +168,42 @@ export function Login() {
 
           <div className="overflow-hidden h-full">
             <div className="animate-scroll-fast space-y-3 xl:space-y-4">
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-emerald-400">
+              <div className="aspect-[3/4] bg-white rounded-2xl overflow-hidden border-4 border-blue-400">
                 <img
                   src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
                   alt="Professional headshot"
@@ -219,7 +219,7 @@ export function Login() {
         <div className="w-full max-w-md">
           <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
             <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-500 rounded-lg flex items-center justify-center">
                 <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900">HeadshotGenius</h1>
@@ -255,19 +255,19 @@ export function Login() {
             )}
 
             {success && (
-              <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-2 sm:gap-3">
-                <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-blue-50 border border-blue-200 rounded-xl flex items-start gap-2 sm:gap-3">
+                <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <p className="text-emerald-800 font-medium text-sm">Success</p>
-                  <p className="text-emerald-700 text-sm mt-0.5">{success}</p>
+                  <p className="text-blue-800 font-medium text-sm">Success</p>
+                  <p className="text-blue-700 text-sm mt-0.5">{success}</p>
                 </div>
                 <button
                   onClick={() => setSuccess(null)}
-                  className="text-emerald-400 hover:text-emerald-600 transition-colors text-xl leading-none"
+                  className="text-blue-400 hover:text-blue-600 transition-colors text-xl leading-none"
                 >
                   ×
                 </button>
@@ -286,7 +286,7 @@ export function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   disabled={loading}
-                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
                   placeholder="hellomanjurul@gmail.com"
                 />
               </div>
@@ -304,7 +304,7 @@ export function Login() {
                         setError(null);
                         setSuccess(null);
                       }}
-                      className="text-sm text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
+                      className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
                     >
                       Forgot?
                     </button>
@@ -318,7 +318,7 @@ export function Login() {
                       required
                       disabled={loading}
                       minLength={6}
-                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-10 sm:pr-12 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-10 sm:pr-12 text-sm sm:text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
                       placeholder="••••••••"
                     />
                     <button
@@ -339,7 +339,7 @@ export function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 sm:py-3.5 text-sm sm:text-base rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2.5 sm:py-3.5 text-sm sm:text-base rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -367,7 +367,7 @@ export function Login() {
                   <button
                     onClick={handleGoogleSignIn}
                     disabled={loading}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-blue-500 hover:bg-blue-600 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                   >
                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                       <path
@@ -409,7 +409,7 @@ export function Login() {
                       setError(null);
                       setSuccess(null);
                     }}
-                    className="text-sm text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
+                    className="text-sm text-blue-600 hover:text-blue-700 font-semibold transition-colors"
                   >
                     {isSignUp ? 'Sign in' : 'Sign up'}
                   </button>
