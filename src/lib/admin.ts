@@ -28,6 +28,8 @@ export async function checkIsAdmin(): Promise<boolean> {
       return false;
     }
 
+    console.log('checkIsAdmin: Querying profile for user:', user.id);
+
     const { data, error } = await supabase
       .from('user_profiles')
       .select('role')
@@ -36,16 +38,20 @@ export async function checkIsAdmin(): Promise<boolean> {
 
     if (error) {
       console.error('checkIsAdmin: Database error:', error);
+      console.error('checkIsAdmin: Error details:', JSON.stringify(error, null, 2));
       return false;
     }
 
     if (!data) {
       console.log('checkIsAdmin: No profile found for user');
+      console.log('checkIsAdmin: This might mean the user_profiles row does not exist or RLS is blocking access');
       return false;
     }
 
     console.log('checkIsAdmin: User role:', data.role);
-    return data.role === 'admin' || data.role === 'super_admin';
+    const isAdmin = data.role === 'admin' || data.role === 'super_admin';
+    console.log('checkIsAdmin: Is admin?', isAdmin);
+    return isAdmin;
   } catch (err) {
     console.error('Check admin error:', err);
     return false;
