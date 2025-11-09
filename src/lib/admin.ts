@@ -23,7 +23,10 @@ export async function checkIsAdmin(): Promise<boolean> {
   try {
     const { data: { user } } = await supabase.auth.getUser();
 
-    if (!user) return false;
+    if (!user) {
+      console.log('checkIsAdmin: No user authenticated');
+      return false;
+    }
 
     const { data, error } = await supabase
       .from('user_profiles')
@@ -31,8 +34,17 @@ export async function checkIsAdmin(): Promise<boolean> {
       .eq('user_id', user.id)
       .maybeSingle();
 
-    if (error || !data) return false;
+    if (error) {
+      console.error('checkIsAdmin: Database error:', error);
+      return false;
+    }
 
+    if (!data) {
+      console.log('checkIsAdmin: No profile found for user');
+      return false;
+    }
+
+    console.log('checkIsAdmin: User role:', data.role);
     return data.role === 'admin' || data.role === 'super_admin';
   } catch (err) {
     console.error('Check admin error:', err);

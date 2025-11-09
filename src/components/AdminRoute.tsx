@@ -14,16 +14,22 @@ export function AdminRoute({ children }: AdminRouteProps) {
 
   useEffect(() => {
     async function verifyAdmin() {
-      if (authLoading) return;
+      if (authLoading) {
+        console.log('AdminRoute: Auth still loading...');
+        return;
+      }
 
       if (!user) {
+        console.log('AdminRoute: No user found');
         setIsAdmin(false);
         setChecking(false);
         return;
       }
 
       try {
+        console.log('AdminRoute: Checking admin status for user:', user.id);
         const adminStatus = await checkIsAdmin();
+        console.log('AdminRoute: Admin status:', adminStatus);
         setIsAdmin(adminStatus);
       } catch (err) {
         console.error('Admin verification error:', err);
