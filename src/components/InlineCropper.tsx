@@ -8,11 +8,11 @@ interface InlineCropperProps {
 }
 
 export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperProps) {
-  const [zoom, setZoom] = useState(0.1);
+  const [zoom, setZoom] = useState(1);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isProcessing, setIsProcessing] = useState(false);
-  const [initialZoom, setInitialZoom] = useState(0.1);
+  const [initialZoom, setInitialZoom] = useState(1);
   const [pinchStart, setPinchStart] = useState<{ distance: number; zoom: number } | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -76,7 +76,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
       e.preventDefault();
       const distance = getTouchDistance(e.touches);
       const scale = distance / pinchStart.distance;
-      const newZoom = Math.max(0.1, Math.min(10, pinchStart.zoom * scale));
+      const newZoom = Math.max(0.5, Math.min(5, pinchStart.zoom * scale));
       setZoom(newZoom);
     }
   };
@@ -84,7 +84,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
     const delta = e.deltaY > 0 ? -0.1 : 0.1;
-    setZoom(prev => Math.max(0.1, Math.min(10, prev + delta)));
+    setZoom(prev => Math.max(0.5, Math.min(5, prev + delta)));
   };
 
   const handleReset = () => {
@@ -103,15 +103,28 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
     const img = imageRef.current;
     const imgWidth = img.naturalWidth;
     const imgHeight = img.naturalHeight;
+    const imgAspectRatio = imgWidth / imgHeight;
 
-    // Calculate zoom to fit the image within the crop box
-    const zoomToFitWidth = cropWidth / imgWidth;
-    const zoomToFitHeight = cropHeight / imgHeight;
+    // Calculate the displayed size of the image at zoom = 1
+    let displayWidth: number;
+    let displayHeight: number;
 
-    // Use the larger zoom value to ensure the entire image fits
-    const newZoom = Math.max(zoomToFitWidth, zoomToFitHeight) * (container.width / cropWidth);
+    if (container.width / container.height > imgAspectRatio) {
+      displayHeight = container.height;
+      displayWidth = displayHeight * imgAspectRatio;
+    } else {
+      displayWidth = container.width;
+      displayHeight = displayWidth / imgAspectRatio;
+    }
 
-    const calculatedZoom = Math.max(0.1, Math.min(10, newZoom));
+    // Calculate zoom needed to cover the crop box
+    const zoomToFitWidth = cropWidth / displayWidth;
+    const zoomToFitHeight = cropHeight / displayHeight;
+
+    // Use the larger zoom to ensure crop box is always filled
+    const newZoom = Math.max(zoomToFitWidth, zoomToFitHeight) * 1.1; // 1.1 for slight padding
+
+    const calculatedZoom = Math.max(0.5, Math.min(5, newZoom));
     setZoom(calculatedZoom);
     setInitialZoom(calculatedZoom);
     setPosition({ x: 0, y: 0 });
@@ -219,7 +232,7 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
   };
 
   const adjustZoom = (delta: number) => {
-    setZoom(prev => Math.max(0.5, Math.min(3, prev + delta)));
+    setZoom(prev => Math.max(0.5, Math.min(5, prev + delta)));
   };
 
   return (
@@ -259,14 +272,14 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
           alt="Crop preview"
           className="absolute max-w-none"
           style={{
-            transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-            transformOrigin: 'center center',
             left: '50%',
             top: '50%',
-            marginLeft: '-50%',
-            marginTop: '-50%',
+            transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px)) scale(${zoom})`,
+            transformOrigin: 'center center',
             maxHeight: 'none',
             maxWidth: 'none',
+            width: 'auto',
+            height: 'auto',
           }}
           draggable={false}
           onLoad={() => setImageLoaded(true)}
