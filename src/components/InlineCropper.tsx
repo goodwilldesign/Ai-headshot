@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Check, X, ZoomIn, ZoomOut, Maximize2, RotateCcw } from 'lucide-react';
+import { Check, X, ZoomIn, ZoomOut, Maximize2, RotateCcw, Sparkles } from 'lucide-react';
+import { detectFaces, getLargestFace, calculateOptimalCrop } from '../lib/face-detection';
 
 interface InlineCropperProps {
   imageUrl: string;
@@ -15,6 +16,12 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
   const [initialZoom, setInitialZoom] = useState(0.1);
   const [pinchStart, setPinchStart] = useState<{ distance: number; zoom: number } | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [isDetectingFace, setIsDetectingFace] = useState(false);
+  const [smartCropSuggestion, setSmartCropSuggestion] = useState<{
+    zoom: number;
+    position: { x: number; y: number };
+  } | null>(null);
+  const [showSuggestion, setShowSuggestion] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -104,11 +111,9 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
     const imgWidth = img.naturalWidth;
     const imgHeight = img.naturalHeight;
 
-    // Calculate zoom to fit the image within the crop box
     const zoomToFitWidth = cropWidth / imgWidth;
     const zoomToFitHeight = cropHeight / imgHeight;
 
-    // Use the larger zoom value to ensure the entire image fits
     const newZoom = Math.max(zoomToFitWidth, zoomToFitHeight) * (container.width / cropWidth);
 
     const calculatedZoom = Math.max(0.1, Math.min(10, newZoom));
@@ -117,9 +122,77 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
     setPosition({ x: 0, y: 0 });
   };
 
+  const detectAndSuggestCrop = async () => {
+    if (!imageRef.current || !containerRef.current) return;
+
+    setIsDetectingFace(true);
+    try {
+      const faces = await detectFaces(imageRef.current);
+      const largestFace = getLargestFace(faces);
+
+      if (largestFace) {
+        const img = imageRef.current;
+        const container = containerRef.current.getBoundingClientRect();
+        const aspectRatio = 3 / 4;
+        const cropWidth = Math.min(container.width * 0.8, 280);
+        const cropHeight = cropWidth / aspectRatio;
+
+        const optimalCrop = calculateOptimalCrop(
+          largestFace,
+          img.naturalWidth,
+          img.naturalHeight,
+          aspectRatio
+        );
+
+        const imageRect = img.getBoundingClientRect();
+        const scaleX = imageRect.width / img.naturalWidth;
+        const scaleY = imageRect.height / img.naturalHeight;
+
+        const cropCenterX = optimalCrop.x + optimalCrop.width / 2;
+        const cropCenterY = optimalCrop.y + optimalCrop.height / 2;
+
+        const containerCenterX = container.width / 2;
+        const containerCenterY = container.height / 2;
+
+        const offsetX = (containerCenterX - cropCenterX * scaleX * zoom);
+        const offsetY = (containerCenterY - cropCenterY * scaleY * zoom);
+
+        const suggestedZoom = Math.min(
+          cropWidth / (optimalCrop.width * scaleX),
+          cropHeight / (optimalCrop.height * scaleY)
+        ) * zoom;
+
+        const finalZoom = Math.max(0.1, Math.min(10, suggestedZoom));
+
+        setSmartCropSuggestion({
+          zoom: finalZoom,
+          position: { x: offsetX, y: offsetY },
+        });
+        setShowSuggestion(true);
+      }
+    } catch (error) {
+      console.error('Face detection failed:', error);
+    } finally {
+      setIsDetectingFace(false);
+    }
+  };
+
+  const applySuggestedCrop = () => {
+    if (smartCropSuggestion) {
+      setZoom(smartCropSuggestion.zoom);
+      setPosition(smartCropSuggestion.position);
+      setShowSuggestion(false);
+    }
+  };
+
+  const dismissSuggestion = () => {
+    setShowSuggestion(false);
+  };
+
   useEffect(() => {
     if (imageLoaded && imageRef.current && containerRef.current) {
       handleAutoFit();
+      detectAndSuggestCrop();
     }
   }, [imageLoaded]);
 
@@ -287,6 +360,36 @@ export function InlineCropper({ imageUrl, onConfirm, onCancel }: InlineCropperPr
         <div className="absolute top-4 right-4 bg-black/70 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm pointer-events-none">
           {Math.round(zoom * 100)}%
         </div>
+
+        {isDetectingFace && (
+          <div className="absolute top-4 left-4 bg-black/70 text-white text-xs px-3 py-1.5 rounded-lg backdrop-blur-sm flex items-center gap-2 pointer-events-none">
+            <div className="animate-spin w-3 h-3 border-2 border-white border-t-transparent rounded-full"></div>
+            Detecting face...
+          </div>
+        )}
+
+        {showSuggestion && !isDetectingFace && (
+          <div className="absolute top-4 left-4 right-4 flex justify-center pointer-events-auto animate-in slide-in-from-top-2 duration-300">
+            <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg backdrop-blur-sm shadow-lg flex items-center gap-3 max-w-md">
+              <Sparkles className="w-4 h-4 flex-shrink-0" />
+              <span className="flex-1">Smart crop ready! Center the face perfectly.</span>
+              <div className="flex gap-1.5">
+                <button
+                  onClick={dismissSuggestion}
+                  className="px-2.5 py-1 bg-white/20 hover:bg-white/30 rounded transition-colors text-xs font-medium"
+                >
+                  Dismiss
+                </button>
+                <button
+                  onClick={applySuggestedCrop}
+                  className="px-2.5 py-1 bg-white text-blue-600 hover:bg-gray-100 rounded transition-colors text-xs font-medium"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="absolute bottom-4 left-4 bg-black/70 text-white text-xs px-3 py-1.5 rounded-lg backdrop-blur-sm pointer-events-none">
           <div className="hidden sm:block">Drag to reposition • Scroll to zoom</div>
