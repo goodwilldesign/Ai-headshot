@@ -11,6 +11,60 @@ const genAI = apiKey && apiKey !== 'your_google_gemini_api_key_here'
   ? new GoogleGenAI({ apiKey })
   : null;
 
+async function preprocessImage(imageFile: File): Promise<{ data: string; mimeType: string }> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        if (!ctx) {
+          reject(new Error('Could not get canvas context'));
+          return;
+        }
+
+        const maxDimension = 2048;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxDimension || height > maxDimension) {
+          if (width > height) {
+            height = (height / width) * maxDimension;
+            width = maxDimension;
+          } else {
+            width = (width / height) * maxDimension;
+            height = maxDimension;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+        const base64Data = dataUrl.split(',')[1];
+
+        resolve({
+          data: base64Data,
+          mimeType: 'image/jpeg'
+        });
+      };
+
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = e.target?.result as string;
+    };
+
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(imageFile);
+  });
+}
+
 function buildPrompt(config: GenerationConfig): string {
   const presetDescriptions: Record<string, string> = {
     office: 'professional office environment with neutral background, corporate lighting',
@@ -105,10 +159,7 @@ export async function generateHeadshots(
   }
 
   try {
-    const imageBytes = await imageFile.arrayBuffer();
-    const base64Image = btoa(
-      new Uint8Array(imageBytes).reduce((data, byte) => data + String.fromCharCode(byte), '')
-    );
+    const { data: base64Image, mimeType } = await preprocessImage(imageFile);
 
     const prompt = buildPrompt(config);
 
@@ -118,15 +169,30 @@ export async function generateHeadshots(
       model: 'gemini-2.5-flash-image',
       contents: [
         {
-          text: `Using the person's face from the provided photo, ${prompt}\n\nIMPORTANT: Preserve the person's exact facial expression, facial features, skin tone, eye color, head angle, and overall likeness. Do NOT alter the smile, mouth position, or any facial expression. Only change the background, lighting, clothing, and pose as specified.`
+          text: `Using the person's face from the provided photo, ${prompt}\n\nCRITICAL IDENTITY PRESERVATION REQUIREMENTS:
+- MUST preserve the EXACT facial features, bone structure, and facial proportions
+- Keep the EXACT same facial expression (smile, mouth position, eye expression)
+- Maintain EXACT skin tone, complexion, and skin texture
+- Preserve EXACT eye color, eye shape, and eye direction
+- Keep the EXACT same hairstyle, hair color, and hair texture
+- Maintain the EXACT head angle, tilt, and face orientation
+- Preserve all unique identifying features (moles, freckles, facial characteristics)
+- Do NOT change, enhance, or alter the person's appearance or identity in any way
+- ONLY modify: background, lighting setup, clothing/wardrobe, and overall pose/framing as specified
+- The person must be instantly recognizable as the same individual from the input photo`
         },
         {
           inlineData: {
-            mimeType: imageFile.type,
+            mimeType: mimeType,
             data: base64Image
           }
         }
       ],
+      generationConfig: {
+        temperature: 0.4,
+        topP: 0.8,
+        topK: 40,
+      }
     });
 
     const results: string[] = [];
